@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Restaurante Palácio do Sabor</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Restaurante Palácio do Sabor</h1>
+        <nav>
+            <ul>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#contato" id="btn-fale-conosco">Fale Conosco</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sobre">
+            <h2>Sobre Nós</h2>
+            <p>Bem-vindo ao Restaurante Palácio do Sabor, onde a culinária encontra a criatividade. Nosso compromisso é oferecer pratos deliciosos feitos com ingredientes frescos e um ótimo atendimento.</p>
+        </section>
+
+        <section id="menu">
+            <h2>Menu</h2>
+            <div class="pratos">
+                <article class="prato">
+                    <img src="images/prato1.jpg" alt="Prato 1 - Salmão defumado" />
+                    <h3> Salmão defumado</h3>
+                    <p>Salmão defumado com purê de funghi secchi e chutney de manga.</p>
+                </article>
+                <article class="prato">
+                    <img src="images/prato2.jpg" alt="Prato 2 - Carpaccio de salmão com molho de mostarda e mel" />
+                    <h3> Carpaccio de salmão com molho de mostarda e mel</h3>
+                    <p>salmão fresco com um toque cítrico e adocicado.</p>
+                </article>
+                <article class="prato">
+                    <img src="images/prato3.jpg" alt="Prato 3 - Risoto de camarão com limão-siciliano" />
+                    <h3>Risoto de camarão com limão-siciliano</h3>
+                    <p>O toque cítrico do limão-siciliano equilibra a riqueza do queijo parmesão e da manteiga, enquanto os camarões trazem um sabor marcante e elegante ao prato..</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="galeria">
+            <h2>Galeria de Fotos</h2>
+            <div class="galeria-fotos">
+                <img src="images/restaurante1.jpg" alt="Interior do Restaurante" />
+                <img src="images/restaurante2.jpg" alt="Pratos do Restaurante" />
+                <img src="images/prato1.jpg" alt="Salmão defumado" />
+                <img src="images/prato2.jpg" alt="Carpaccio de salmão com molho de mostarda e mel" />
+            </div>
+        </section>
+
+        <section id="contato" class="hidden">
+            <h2>Fale Conosco</h2>
+            <form id="form-contato">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" required />
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" required />
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2024 Restaurante Palácio do Sabor- Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        // Mostrar o formulário de contato ao clicar no botão "Fale Conosco"
+        const btnFaleConosco = document.getElementById('btn-fale-conosco');
+        const contatoSection = document.getElementById('contato');
+
+        btnFaleConosco.addEventListener('click', function(event) {
+            event.preventDefault();
+            // Esconder outras seções para focar no formulário
+            document.querySelectorAll('main > section').forEach(section => {
+                if (section.id !== 'contato') {
+                    section.classList.add('hidden');
+                }
+            });
+            contatoSection.classList.remove('hidden');
+            contatoSection.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
